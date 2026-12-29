@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="한 문장과 사진 한 장부터. 나만의 연말 회고를 쓰고 한 해의 리캡을 만들어 보세요.">
+<meta name="referrer" content="no-referrer">
+<title>함께 보는 리캡 · 한 해의 기록</title>
+<link rel="preload" href="fonts/MaruBuri-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/MaruBuri-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="journal.css?v=maru1">
+<link rel="stylesheet" href="recap.css?v=3">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="edition.css?v=maru1">
+<script defer src="reader.js"></script><script defer src="recap.js"></script><script defer src="play.js"></script>
+</head><body data-reader>
+<main class="wrap"><section class="banner"><h1>한 해의 기록</h1><p id="notice">리캡을 열고 있어요.</p><button class="solid" id="replay" hidden>다시 보기</button> <a href="./">나도 회고 쓰기</a></section></main>
+<dialog id="recap" aria-label="한 해의 리캡">
+<div id="player">
+<div class="storyTop"><div id="tracks"></div>
+<div class="storyBar"><span id="storyName"></span><span id="sceneIndex"></span>
+<button id="toggleStory" aria-label="일시정지"></button>
+<button id="exitStory" aria-label="리캡 닫기"><span aria-hidden="true">✕</span></button>
+</div></div>
+<div id="scene" aria-live="polite" aria-atomic="true"></div>
+<div class="storyNav"><button id="scenePrev" aria-label="이전 장면"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke="currentColor" fill="none" stroke-width="2"/></svg></button><span id="sceneLabel"></span><button id="sceneNext" aria-label="다음 장면"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke="currentColor" fill="none" stroke-width="2"/></svg></button></div>
+</div></dialog>
+<dialog id="recapDetail" aria-labelledby="originalPrompt"><div class="modalTop"><h2 id="originalPrompt"></h2><button id="detailClose" class="icon" aria-label="원문 닫기"><span aria-hidden="true">✕</span></button></div><div id="originalText"></div></dialog>
+</body></html>

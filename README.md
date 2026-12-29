@@ -1,5 +1,7 @@
 # 한 해의 기록
 
+[연말 회고 시작하기](https://year-in-review.richtuna70.chatgpt.site/)
+
 글과 사진으로 한 해를 돌아보고, 선택한 기록으로 리캡을 만드는 한국어 웹 앱입니다.
 
 ## 실행
@@ -15,4 +17,4 @@
 
 ## 글꼴
 
-배민 연성체와 Pretendard Variable을 사용합니다. 각 서체의 SIL Open Font License 전문은 `fonts` 폴더에서 확인할 수 있습니다.
+네이버의 마루 부리 Regular, SemiBold, Bold를 사용합니다. [저작권 안내와 SIL Open Font License 전문](fonts/OFL.txt)을 확인할 수 있습니다.

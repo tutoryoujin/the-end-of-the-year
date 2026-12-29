@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="한 문장과 사진 한 장부터. 나만의 연말 회고를 쓰고 한 해의 리캡을 만들어 보세요.">
+<meta name="referrer" content="no-referrer">
+<title>한 해의 기록 · 나만의 연말 회고</title>
+<link rel="preload" href="fonts/MaruBuri-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/MaruBuri-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="journal.css?v=maru1">
+<link rel="stylesheet" href="recap.css?v=3">
+<script defer src="profile.js"></script><script defer src="questions.js"></script><script defer src="journal.js?v=3"></script><script defer src="recap.js?v=3"></script>
+<link rel="stylesheet" href="snow.css"><script defer src="snow.js"></script>
+<link rel="stylesheet" href="edition.css?v=maru1"><script defer src="edition.js"></script><script defer src="share.js?v=maru1"></script>
+</head><body>
+<div class="snowfall landscape" aria-hidden="true"></div>
+<header><div class="wrap top">
+<div class="brand"><img src="mark.svg" alt="" width="35" height="35">한 해의 기록</div>
+<div class="actions">
+<button class="quiet status" id="status" title="저장 방법 안내"></button>
+<button id="settings" class="quiet" title="회고 설정 및 연도별 기록" aria-label="회고 설정"><i data-i="sliders"></i><span>회고 설정</span></button>
+<button id="read" class="quiet"><i data-i="book"></i>모아보기</button>
+<button id="export" class="line" aria-haspopup="dialog"><i data-i="download"></i>내보내기</button>
+<button id="share" class="solid"><i data-i="share"></i>공유</button>
+</div></div></header>
+<main class="wrap">
+<section class="banner">
+<div class="snowfall flurry" aria-hidden="true"></div>
+<button id="snowSwitch" aria-label="눈 내리기" aria-pressed="false" title="눈 켜기">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 1.5v21M9 4l3 3 3-3M9 20l3-3 3 3M2.91 6.75l18.18 10.5M3.57 10.6l4.1-1.1-1.1-4.1M17.43 18.6l-1.1-4.1 4.1-1.1M2.91 17.25l18.18-10.5M3.57 13.4l4.1 1.1-1.1 4.1M17.43 5.4l-1.1 4.1 4.1 1.1"/>
+<path class="slash" d="M3 3l18 18" stroke="white" stroke-width="4.5"/><path class="slash" d="M3 3l18 18"/>
+</svg></button>
+<div class="eyebrow"><i data-i="spark"></i>YEAR IN REVIEW</div>
+<h1 id="yearTitle">한 해의 기록</h1>
+<p id="hello">바쁘게 지나온 한 해, 잠시 멈춰 나를 돌아보는 시간.</p>
+<button id="recapLaunch" class="playRecap" disabled><span class="playDisc"></span><span id="recapLabel">나의 리캡</span></button>
+</section>
+<section id="welcome" hidden></section>
+<div class="layout">
+<aside id="side">
+<div id="meter"><div><strong>전체 진행률</strong><b id="percent">0%</b></div>
+<progress max="89" value="0" aria-label="전체 진행률"></progress><small id="tally"></small></div>
+<nav id="topics" aria-label="주제 선택"></nav>
+</aside>
+<div class="mobile"><button class="line" id="menu"><i data-i="menu"></i>목차</button><div id="smallProgress"></div></div>
+<section id="sheet" aria-label="회고 작성">
+<div class="meta"><button id="chapter" class="quiet" aria-label="주제 내 질문 목록"></button>
+<div class="tools">
+<button id="pin" class="icon" title="북마크" aria-label="북마크"><i data-i="bookmark"></i></button>
+<button id="focusMode" class="icon" title="집중 모드" aria-label="집중 모드"><i data-i="expand"></i></button>
+</div></div>
+<h2 id="prompt" tabindex="-1"></h2>
+<div class="paper"><textarea id="answer" aria-labelledby="prompt" spellcheck="false" placeholder="떠오르는 생각을 자유롭게 적어보세요."></textarea></div>
+<div id="photos" class="photos"></div>
+<div class="under"><button type="button" class="quiet" id="addPhoto" title="사진 여러 장 선택 · 이 브라우저에만 저장" disabled><i data-i="image"></i>사진 추가</button><button id="tip" aria-expanded="false" aria-controls="hint" class="quiet"><i data-i="bulb"></i>생각 힌트<i data-i="down"></i></button><button class="quiet" id="skip">건너뛰기</button><span id="count">0자</span></div>
+<div id="photoStatus" role="status"></div>
+<div id="hint" hidden></div>
+<div id="celebrate" hidden><span id="congrats">회고를 완성했어요!</span><button id="finishRecap" class="playRecap"><span class="playDisc"></span>리캡 보기</button></div>
+<footer><button id="prev" class="line">이전 질문</button><div id="steps"></div><button id="next" class="solid">다음 질문</button></footer>
+</section></div>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="modalTop"><h2 id="modalTitle"></h2><button class="icon" id="close" aria-label="닫기"><i data-i="close"></i></button></div><div id="inside"></div></dialog>
+<input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif" multiple hidden>
+<dialog id="viewer" aria-labelledby="photoTitle"><div class="modalTop"><h2 id="photoTitle">사진 보기</h2><button id="closePhoto" class="icon" aria-label="사진 닫기"><i data-i="close"></i></button></div><img id="largePhoto" alt="회고에 첨부한 사진"><div id="photoActions"></div></dialog>
+<input type="file" accept=".json,application/json" id="backup" hidden>
+<div id="toast" role="status"></div><article id="print"></article>
+<dialog id="recap" aria-label="한 해의 리캡">
+<div id="player">
+<div class="storyTop"><div id="tracks"></div>
+<div class="storyBar"><span id="storyName"></span><span id="sceneIndex"></span>
+<button id="toggleStory" aria-label="일시정지"></button>
+<button id="exitStory" aria-label="리캡 닫기"><i data-i="close"></i></button>
+</div></div>
+<div id="scene" aria-live="polite" aria-atomic="true"></div>
+<div class="storyNav"><button id="scenePrev" aria-label="이전 장면"><i data-i="down"></i></button><span id="sceneLabel"></span><button id="sceneNext" aria-label="다음 장면"><i data-i="down"></i></button></div>
+</div></dialog>
+<dialog id="recapDetail" aria-labelledby="originalPrompt"><div class="modalTop"><h2 id="originalPrompt"></h2><button id="detailClose" class="icon" aria-label="원문 닫기"><i data-i="close"></i></button></div><div id="originalText"></div></dialog>
+</body></html>
+

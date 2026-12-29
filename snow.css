@@ -1,0 +1,25 @@
+body,.banner{isolation:isolate}
+.snowfall{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;user-select:none;contain:strict;border-radius:inherit;display:none}
+.snowfall.landscape{position:fixed;color:#99bade}
+.snowfall.flurry{color:#fff;mask-image:linear-gradient(to right,#0009,#0008 28%,#000 57%)}
+body.snowing .snowfall{display:block}
+.snowfall i{position:absolute;top:-20px;left:var(--left);width:var(--size);height:var(--size);opacity:var(--alpha);animation:driftDown var(--duration) linear var(--offset) infinite}
+.snowfall i:before{display:block;content:"";width:100%;height:100%;border-radius:50%;background:currentColor;box-shadow:0 0 3px currentColor;animation:sway var(--sway) ease-in-out var(--offset) infinite alternate}
+.snowfall .crystal:before{background:currentColor;border-radius:0;box-shadow:none;mask:url(mark-snow.svg) center/contain no-repeat}
+body:has(dialog[open]) .snowfall i,body:has(dialog[open]) .snowfall i:before,body.focus .snowfall i,body.focus .snowfall i:before,.snowfall.resting i,.snowfall.resting i:before{animation-play-state:paused}
+body.focus .snowfall{visibility:hidden}
+@keyframes driftDown{
+ from{transform:translate3d(0,0,0)}
+ to{transform:translate3d(var(--breeze),var(--fall),0)}
+}
+@keyframes sway{
+ from{transform:translateX(calc(-1 * var(--drift))) rotate(-24deg)}
+ to{transform:translateX(var(--drift)) rotate(63deg)}
+}
+#snowSwitch{position:absolute;right:23px;top:18px;border-radius:50%;height:40px;width:40px;background:#fffffff0;color:#365f96;box-shadow:0 2px 12px #143b6c20}
+#snowSwitch svg{width:23px;height:23px}
+#snowSwitch:hover{background:white;color:#1e477c}
+#snowSwitch[aria-pressed=true] .slash{display:none}
+#snowSwitch[aria-pressed=false]{color:#687b93}
+@media(max-width:570px){#snowSwitch{right:11px;top:10px;width:34px;height:34px}#snowSwitch svg{width:20px;height:20px}}
+@media print{#snowSwitch,.snowfall{display:none!important}}
